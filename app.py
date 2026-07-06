@@ -2,30 +2,25 @@ import streamlit as st
 
 st.set_page_config(page_title="Tapeçaria do Mauro Lopes", layout="wide")
 
-# Estilização
+# Estilização: Fundo azul sólido e caixas brancas
 st.markdown("""
     <style>
+    /* Cor de fundo da página */
     .stApp {
-        background-image: url('limpeza interna para fundo.webp');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
+        background-color: #2980b9 !important;
     }
-    .stApp::before {
-        content: "";
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background-color: rgba(255, 255, 255, 0.7);
-    }
+    /* Estilo das caixas de conteúdo */
     .content-box {
-        background-color: rgba(255, 255, 255, 0.9);
+        background-color: #ffffff !important;
         padding: 25px;
         border-radius: 15px;
         margin-bottom: 20px;
-        color: #333333;
-        position: relative;
+        color: #000000 !important;
     }
-    h1, h2, h3, p, li { color: #2c3e50 !important; }
+    /* Garantir que todos os textos dentro das caixas sejam escuros/visíveis */
+    .content-box h1, .content-box h2, .content-box p, .content-box li {
+        color: #000000 !important;
+    }
     </style>
 """, unsafe_allow_html=True)
 
@@ -34,9 +29,14 @@ col1, col2 = st.columns([1, 2])
 with col1:
     st.image("logo.jpg", width=250)
 with col2:
-    st.markdown("<div class='content-box'><h1>Tapeçaria do Mauro Lopes</h1><p>Qualidade e tradição em tapeçaria automotiva há mais de 10 anos.</p></div>", unsafe_allow_html=True)
+    st.markdown("""
+    <div class='content-box'>
+        <h1>Tapeçaria do Mauro Lopes</h1>
+        <p>Qualidade e tradição em tapeçaria automotiva há mais de 10 anos.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-# História (Agora usando três aspas para aceitar quebras de linha)
+# História
 st.markdown("""
 <div class='content-box'>
     <h2>Tapeçaria do Mauro Lopes: Uma Década de Dedicação aos Detalhes</h2>
@@ -65,6 +65,11 @@ with c3:
 st.markdown("</div>", unsafe_allow_html=True)
 
 # Contato
-st.markdown("<div class='content-box'><h2>📍 Entre em Contato</h2><p>Estamos em <b>Américo Brasiliense, SP</b>.</p>", unsafe_allow_html=True)
-st.link_button("Falar com o Mauro: (16) 99730-4548", "https://wa.me/5516997304548")
-st.markdown("</div>", unsafe_allow_html=True)
+st.markdown("""
+<div class='content-box'>
+    <h2>📍 Entre em Contato</h2>
+    <p>Estamos em <b>Américo Brasiliense, SP</b>.</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.link_button("Fale com o Mauro pelo WhatsApp: (16) 99730-4548", "https://wa.me/5516997304548")
